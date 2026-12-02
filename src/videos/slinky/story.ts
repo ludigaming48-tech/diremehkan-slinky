@@ -138,14 +138,14 @@ const S2c = (f: number) => dolly([1.2, D0 + 2.2, -7], [0.5, D0 + 1.6, -2], pushK
 const S3a = (f: number) => dolly([-2.0, D0 + 2.2, 47.5], [-2.0, D0 + 1.6, 52.8], pushK(f, 495, 0.0025), { fov: 40 });
 const S3b = (f: number) => dolly([-1.4, D0 + 2.2, 48.5], [-1.9, D0 + 1.3, 52.4], pushK(f, 570, 0.0025), { fov: 40 });
 // shot 4 (the walk down, square): the camera tracks the spring shelf -> books -> table -> floor
-const S4a = (f: number) => dolly([-2.4, D0 + 2.4, 47.0], [-2.0, D0 + 1.4, 52.6], pushK(f, 624, 0.002), { fov: 42 });
-const S4b = (f: number) => dolly([-2.4, D0 + 1.8, 47.8], [-2.0, D0 + 0.9, 51.9], pushK(f, 760, 0.002), { fov: 40 });
-const S4c = (f: number) => dolly([-2.4, D0 + 1.5, 48.5], [-2.0, D0 + 0.5, 51.2], pushK(f, 850, 0.0025), { fov: 38 });
+const S4a = (f: number) => dolly([-2.0, D0 + 2.4, 45.5], [-2.3, D0 + 1.4, 52.6], pushK(f, 624, 0.002), { fov: 42 });
+const S4b = (f: number) => dolly([-2.0, D0 + 1.8, 45.5], [-2.3, D0 + 0.9, 51.9], pushK(f, 760, 0.002), { fov: 40 });
+const S4c = (f: number) => dolly([-2.0, D0 + 1.5, 45.5], [-2.3, D0 + 0.5, 51.2], pushK(f, 850, 0.0025), { fov: 38 });
 // shot 5 (home, golden square): James + Betty MS, spring on the shelf between them
 const S5a = (f: number) => dolly([-0.5, D0 + 2.4, 44.0], [-1.55, D0 + 1.6, 51.8], pushK(f, 928, 0.002, 0.006, 35), { fov: 44 });
 // shot 6 (a year of wires, square): stairs wide -> cut to the spring walking down the stairs on "berjalan" (f ~1230)
 const S6a = (f: number) => dolly([5.5, D0 + 3.0, 47.0], [3.2, D0 + 1.2, 52.0], pushK(f, 1085, 0.002), { fov: 44 });
-const S6b = (f: number) => dolly([3.6, D0 + 3.2, 45.0], [3.5, D0 + 0.6, 52.0], pushK(f, 1230, 0.0025), { fov: 48 });
+const S6b = (f: number) => dolly([3.6, D0 + 3.2, 45.0], [2.9, D0 + 0.6, 52.0], pushK(f, 1230, 0.0025), { fov: 48 });
 // shot 7 (the name, square): Betty CU with the dictionary, spring glinting beside her
 const S7a = (f: number) => dolly([-0.8, D0 + 1.9, 46.5], [-1.5, D0 + 1.6, 50.5], pushK(f, 1277, 0.002, 0.006, 35), { fov: 36 });
 // shot 8 (Gimbels 1945, square): wide of the square + GIMBELS sign + stalls -> James demos the spring at the counter
@@ -229,12 +229,12 @@ export const DOF: Dof[] = [
   { f: 380, dur: 20, cInf: 10, focus: eyesAt(0.5, -2) }, // James lifts the spring
   { f: 495, cInf: 12, focus: () => [-2.0, D0 + 1.6, 52.8] }, // spring on the shelf
   { f: 570, cInf: 12, focus: () => [-1.9, D0 + 1.3, 52.4] }, // spring tips off
-  { f: 624, cInf: 10, focus: () => [-2.0, D0 + 1.4, 52.6] }, // descent: shelf
-  { f: 760, dur: 24, cInf: 10, focus: () => [-2.0, D0 + 0.9, 51.9] }, // descent: books/table
-  { f: 850, dur: 24, cInf: 12, focus: () => [-2.0, D0 + 0.5, 51.2] }, // descent: floor, stands upright
+  { f: 624, cInf: 10, focus: () => [-2.3, D0 + 1.4, 52.6] }, // descent: shelf
+  { f: 760, dur: 24, cInf: 10, focus: () => [-2.3, D0 + 0.9, 51.9] }, // descent: books/table
+  { f: 850, dur: 24, cInf: 12, focus: () => [-2.3, D0 + 0.5, 51.2] }, // descent: floor, stands upright
   { f: 928, cInf: 12, focus: () => [-1.55, D0 + 1.6, 51.8] }, // James + Betty
   { f: 1085, cInf: 0 }, // stairs wide
-  { f: 1230, cInf: 12, focus: () => [3.5, D0 + 0.6, 52.0] }, // spring on the stairs
+  { f: 1230, cInf: 12, focus: () => [2.9, D0 + 0.6, 52.0] }, // spring on the stairs
   { f: 1277, cInf: 14, focus: eyesAt(-1.5, 50.5) }, // Betty CU
   { f: 1399, cInf: 0 }, // Gimbels wide
   { f: 1470, dur: 24, cInf: 10, focus: eyesAt(-2.8, 52.2) }, // demo at the counter
