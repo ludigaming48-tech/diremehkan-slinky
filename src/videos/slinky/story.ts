@@ -136,24 +136,24 @@ const S2b = (f: number) => zoom([0, D0 + 5.5, -12], [0.3, D0 + 1.5, -3], 40, pus
 const S2c = (f: number) => dolly([1.2, D0 + 2.2, -7], [0.5, D0 + 1.6, -2], pushK(f, 380, 0.002, 0.006, 30), { fov: 42 });
 // shot 3 (the fall, square): CU of the spring on the cupboard shelf -> cut as it tips off on "tersenggol" (f ~570)
 const S3a = (f: number) => dolly([-2.0, D0 + 2.2, 47.5], [-2.0, D0 + 1.6, 52.8], pushK(f, 495, 0.0025), { fov: 40 });
-const S3b = (f: number) => dolly([-1.4, D0 + 1.6, 49.5], [-1.9, D0 + 1.0, 52.2], pushK(f, 570, 0.0025), { fov: 36 });
+const S3b = (f: number) => dolly([-1.4, D0 + 2.2, 48.5], [-1.9, D0 + 1.3, 52.4], pushK(f, 570, 0.0025), { fov: 40 });
 // shot 4 (the walk down, square): the camera tracks the spring shelf -> books -> table -> floor
-const S4a = (f: number) => dolly([-2.0, D0 + 2.4, 47.0], [-2.0, D0 + 1.4, 52.6], pushK(f, 624, 0.002), { fov: 42 });
-const S4b = (f: number) => dolly([-2.0, D0 + 1.8, 47.8], [-2.0, D0 + 0.9, 51.9], pushK(f, 760, 0.002), { fov: 40 });
-const S4c = (f: number) => dolly([-2.0, D0 + 1.5, 48.5], [-2.0, D0 + 0.5, 51.2], pushK(f, 850, 0.0025), { fov: 38 });
+const S4a = (f: number) => dolly([-2.4, D0 + 2.4, 47.0], [-2.0, D0 + 1.4, 52.6], pushK(f, 624, 0.002), { fov: 42 });
+const S4b = (f: number) => dolly([-2.4, D0 + 1.8, 47.8], [-2.0, D0 + 0.9, 51.9], pushK(f, 760, 0.002), { fov: 40 });
+const S4c = (f: number) => dolly([-2.4, D0 + 1.5, 48.5], [-2.0, D0 + 0.5, 51.2], pushK(f, 850, 0.0025), { fov: 38 });
 // shot 5 (home, golden square): James + Betty MS, spring on the shelf between them
-const S5a = (f: number) => dolly([-0.5, D0 + 2.0, 45.5], [-1.5, D0 + 1.6, 50.5], pushK(f, 928, 0.002, 0.006, 35), { fov: 38 });
+const S5a = (f: number) => dolly([-0.5, D0 + 2.4, 44.0], [-1.55, D0 + 1.6, 51.8], pushK(f, 928, 0.002, 0.006, 35), { fov: 44 });
 // shot 6 (a year of wires, square): stairs wide -> cut to the spring walking down the stairs on "berjalan" (f ~1230)
 const S6a = (f: number) => dolly([5.5, D0 + 3.0, 47.0], [3.2, D0 + 1.2, 52.0], pushK(f, 1085, 0.002), { fov: 44 });
-const S6b = (f: number) => dolly([4.2, D0 + 1.8, 49.0], [3.2, D0 + 0.9, 52.0], pushK(f, 1230, 0.0025), { fov: 38 });
+const S6b = (f: number) => dolly([3.6, D0 + 3.2, 45.0], [3.5, D0 + 0.6, 52.0], pushK(f, 1230, 0.0025), { fov: 48 });
 // shot 7 (the name, square): Betty CU with the dictionary, spring glinting beside her
 const S7a = (f: number) => dolly([-0.8, D0 + 1.9, 46.5], [-1.5, D0 + 1.6, 50.5], pushK(f, 1277, 0.002, 0.006, 35), { fov: 36 });
 // shot 8 (Gimbels 1945, square): wide of the square + GIMBELS sign + stalls -> James demos the spring at the counter
 const S8a = (f: number) => dolly([2, D0 + 5.0, 44], [2, D0 + 1.5, 52], pushK(f, 1399, 0.002), { fov: 46 });
-const S8b = (f: number) => dolly([-2.5, D0 + 1.9, 47.5], [-3.5, D0 + 1.5, 52.0], pushK(f, 1470, 0.002), { fov: 40 });
+const S8b = (f: number) => dolly([-1.5, D0 + 2.6, 46.0], [-2.8, D0 + 1.5, 52.2], pushK(f, 1470, 0.002), { fov: 44 });
 // shot 9 (sold out, golden square): crowd rush wide -> cut to the empty shelf on "habis" (f ~1620)
 const S9a = (f: number) => dolly([0, D0 + 4.0, 44.5], [0, D0 + 1.5, 51], pushK(f, 1575, 0.002), { fov: 46 });
-const S9b = (f: number) => dolly([-3.5, D0 + 1.9, 48.5], [-2.0, D0 + 1.6, 52.8], pushK(f, 1620, 0.0025), { fov: 38 });
+const S9b = (f: number) => dolly([-2.6, D0 + 1.9, 48.5], [-1.9, D0 + 1.6, 52.4], pushK(f, 1620, 0.0025), { fov: 38 });
 // shot 10 (twist, golden field): high wide over field + town, James holds the spring high
 const S10a = (f: number) => dolly([164, D0 + 12, 44], [182, D0 + 1, 72], pushK(f, 1678, 0.0016), { fov: 44 });
 
@@ -228,18 +228,18 @@ export const DOF: Dof[] = [
   { f: 156, cInf: 0 }, // deck crane (establishing)
   { f: 380, dur: 20, cInf: 10, focus: eyesAt(0.5, -2) }, // James lifts the spring
   { f: 495, cInf: 12, focus: () => [-2.0, D0 + 1.6, 52.8] }, // spring on the shelf
-  { f: 570, cInf: 12, focus: () => [-1.9, D0 + 1.0, 52.2] }, // spring tips off
+  { f: 570, cInf: 12, focus: () => [-1.9, D0 + 1.3, 52.4] }, // spring tips off
   { f: 624, cInf: 10, focus: () => [-2.0, D0 + 1.4, 52.6] }, // descent: shelf
   { f: 760, dur: 24, cInf: 10, focus: () => [-2.0, D0 + 0.9, 51.9] }, // descent: books/table
   { f: 850, dur: 24, cInf: 12, focus: () => [-2.0, D0 + 0.5, 51.2] }, // descent: floor, stands upright
-  { f: 928, cInf: 12, focus: eyesAt(-1.5, 50.5) }, // James + Betty
+  { f: 928, cInf: 12, focus: () => [-1.55, D0 + 1.6, 51.8] }, // James + Betty
   { f: 1085, cInf: 0 }, // stairs wide
-  { f: 1230, cInf: 12, focus: () => [3.2, D0 + 0.9, 52] }, // spring on the stairs
+  { f: 1230, cInf: 12, focus: () => [3.5, D0 + 0.6, 52.0] }, // spring on the stairs
   { f: 1277, cInf: 14, focus: eyesAt(-1.5, 50.5) }, // Betty CU
   { f: 1399, cInf: 0 }, // Gimbels wide
-  { f: 1470, dur: 24, cInf: 10, focus: eyesAt(-3.5, 52) }, // demo at the counter
+  { f: 1470, dur: 24, cInf: 10, focus: eyesAt(-2.8, 52.2) }, // demo at the counter
   { f: 1575, cInf: 0 }, // rush wide
-  { f: 1620, cInf: 12, focus: () => [-2.0, D0 + 1.6, 52.8] }, // empty shelf
+  { f: 1620, cInf: 12, focus: () => [-1.9, D0 + 1.6, 52.4] }, // empty shelf
   { f: 1678, cInf: 0 }, // twist wide
 ]
 export const dofAt = (f: number) => {
