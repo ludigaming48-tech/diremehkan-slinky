@@ -1,6 +1,6 @@
 # slinky — serial "Yang Diremehkan, Ternyata…"
 
-Komposisi: `SlinkyShort` (Remotion 4 + Three.js, 1080×1920, 30 fps, 1875 frame = 62.500 dtk).
+Komposisi: `SlinkyShort` (Remotion 4 + Three.js, 1080×1920, 30 fps, 1822 frame = 60.733 dtk).
 Dibuat dari template Kentang v3 (`../template/`, lihat `../SETUP.md`).
 
 - Dunia 3D: `src/videos/slinky/` (world/paint/build/cast/lights/grade/story/words/Bridge).
@@ -16,19 +16,17 @@ Dibuat dari template Kentang v3 (`../template/`, lihat `../SETUP.md`).
    `ffmpeg -framerate 30 -i out/slinky/frames-%04d.jpg -i ../audio/mix.wav -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest slinky-final.mp4`
    (lalu loudnorm -14 LUFS seperti Kentang v3 bila perlu).
 
-## Rentang chunk (dihitung dari TOTAL=1875, bukan copy-paste Kentang)
+## Rentang chunk (dihitung dari TOTAL=1822, bukan copy-paste Kentang)
 
 | chunk | range |
 |-------|-------|
-| | p01 0-187 |
-| | p02 188-375 |
-| | p03 376-563 |
-| | p04 564-751 |
-| | p05 752-939 |
-| | p06 940-1127 |
-| | p07 1128-1315 |
-| | p08 1316-1503 |
-| | p09 1504-1691 |
-| | p10 1692-1874 |
-
-Tidak ada mining / crypto — ini render video biasa (Remotion + Three.js).
+| p01 | 0-182 |
+| p02 | 183-365 |
+| p03 | 366-548 |
+| p04 | 549-731 |
+| p05 | 732-914 |
+| p06 | 915-1097 |
+| p07 | 1098-1280 |
+| p08 | 1281-1463 |
+| p09 | 1464-1646 |
+| p10 | 1647-1821 |

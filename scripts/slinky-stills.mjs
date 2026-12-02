@@ -8,7 +8,19 @@ import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
 const [prefix, frames, scale = "0.5"] = process.argv.slice(2);
-const browserExecutable = "/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome";
+const browserExecutable = (() => {
+  if (process.env.CHROME_EXECUTABLE) return process.env.CHROME_EXECUTABLE;
+  const cands = [
+    ...fs.globSync("node_modules/.remotion/chrome-headless-shell/**/chrome-headless-shell"),
+    ...fs.globSync(`${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell`),
+    ...fs.globSync(`${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-*/chrome-linux/headless_shell`),
+    ...fs.globSync(`${process.env.HOME}/.cache/ms-playwright/chromium-*/chrome-linux64/chrome`),
+  ];
+  const hit = cands.find((x) => { try { fs.accessSync(x, fs.constants.X_OK); return true; } catch { return false; } });
+  if (!hit) { console.error("chrome-headless-shell TIDAK ditemukan"); process.exit(1); }
+  console.log(`chrome (glob): ${hit}`);
+  return hit;
+})();
 // Remotion 4: chromiumOptions has no `args` field (silently ignored) — extra flags go via `flags`.
 // Chrome 159 needs --enable-unsafe-swiftshader for software WebGL (verified directly 23 Nov).
 const chromiumOptions = { gl: "angle", flags: { "enable-unsafe-swiftshader": true, "ignore-gpu-blocklist": true } };

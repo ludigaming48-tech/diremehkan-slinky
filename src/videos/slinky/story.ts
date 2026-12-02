@@ -1,11 +1,14 @@
-// Timeline of the potato short (Kentang Parmentier): shots timed to audio/words.json (151 words, 62.48 s),
-// camera grammar from the bridge template: continuous slow push-ins; symmetric ease-in-out glides ~23 f;
-// big reframes are cuts; impacts are 7-frame kicks that flip sign every frame; no hand-held float.
-// Year shown on screen: 1780 (STUDY-KENTANG.md §6 — the original shows 1708, a render bug; we show 1780).
-// Places (bridge world coords, ground y = D0 = 6): town square around [0, D0, 44] (cobble quay + house fronts),
-// potato field east of town centred [180, D0, 70], gate + PARIS sign at [150, D0, 48].
+// Timeline of the Slinky short (serial "Yang Diremehkan, Ternyata…" #5): shots timed to audio/words.json
+// (150 words, 60.73 s), camera grammar from the Kentang v3 template: continuous slow push-ins;
+// symmetric ease-in-out glides ~23 f; big reframes are cuts; impacts are 7-frame kicks that flip
+// sign every frame; no hand-held float.
+// Year cards on screen: 1943 (shot 2) and 1945 (shot 8) — see research/05-slinky/STUDY.md.
+// Places (v3 world coords, ground y = D0 = 6): the ship's deck is the chain bridge deck (z -30..30,
+// towers at z +/-27); the shipyard office / James home / Gimbels counter is the town square around
+// [0, D0, 44..56] (freestanding rack at [-2.0, D0, 52.8] = the shelf the spring falls from);
+// the twist wide is the potato field east of town centred [180, D0, 70].
 export const FPS = 30;
-export const TOTAL = 1875; // ceil(62.484 * 30)
+export const TOTAL = 1822; // ceil(60.725 * 30)
 export const D0 = 6.0; // ground height (m)
 export const HALF = 27;
 export const FILES = [-1.65, -0.55, 0.55, 1.65];
@@ -13,7 +16,7 @@ export const ROW_GAP = 1.3;
 export const COUNT = 74;
 export const PARK: V3 = [70, D0, -75];
 export const FIELD: V3 = [180, D0, 70]; // potato field centre
-export const GATE: V3 = [150, D0, 48]; // field gate + PARIS sign
+export const GATE: V3 = [150, D0, 48]; // field gate + PHILADELPHIA sign
 export const SQUARE: V3 = [0, D0, 44]; // town square
 export type V3 = [number, number, number];
 
@@ -32,8 +35,8 @@ const lin = (pts: [number, number][], x: number) => {
 // ---------------- story physics (kept from the bridge template; potato uses no deck physics) ----------------
 export const front = (tau: number) => 26 - 1.6 * (tau - 4.4);
 export const marchPhase = (tau: number) => ((tau % 1) + 1) % 1;
-export const SNAP = 55.66; // "dijarah!" — the field is found empty; also the impact kick time
-export const DROP0 = 36.35, DROP1 = 36.95;
+export const SNAP = 55.94; // "sembilan puluh menit" — the 400 sell out; also the impact kick time
+export const DROP0 = 19.6, DROP1 = 20.2; // the spring is knocked off the rack, then lands
 export const amp = (tau: number) =>
   lin([[14.85, 0], [17.8, 0.07], [21.4, 0.13], [27.4, 0.26], [33.0, 0.46], [SNAP, 0.55], [SNAP + 0.35, 0.0]], tau);
 export const stomp = (tau: number) => lin([[21.4, 1.0], [27.4, 1.35], [33, 1.5]], tau);
@@ -50,20 +53,20 @@ export type Light = "day" | "golden" | "night";
 export type Crowd = "field" | "square" | "garden" | "nightfield" | "none";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; tau: (t: number) => number; towns?: boolean };
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 188, light: "golden", crowd: "field", tau: (t) => t }, // HOOK: dusk field, farmer + Parmentier
-  { id: 2, a: 188, b: 418, light: "day", crowd: "square", tau: (t) => t, towns: true }, // 1780-an: flash -> square, Parmentier lifts potato
-  { id: 3, a: 418, b: 615, light: "day", crowd: "square", tau: (t) => t, towns: true }, // PENOLAKAN: folded arms, pig, green face, thrown potato
-  { id: 4, a: 615, b: 740, light: "golden", crowd: "garden", tau: (t) => t }, // BANGSAWAN: golden garden feast, flower in hair
-  { id: 5, a: 740, b: 788, light: "day", crowd: "square", tau: (t) => t }, // IDE LICIK: Parmentier chin + spark + sly smile
-  { id: 6, a: 788, b: 1052, light: "day", crowd: "field", tau: (t) => t }, // LADANG: rows grow, guards march in, stomp "ketat", gold "emas"
-  { id: 7, a: 1052, b: 1226, light: "day", crowd: "field", tau: (t) => t }, // BERBISIK: 3 CUs — coin "mahal", lick "enak", crown "raja"
-  { id: 8, a: 1226, b: 1601, light: "night", crowd: "nightfield", tau: (t) => t }, // MALAM: guards yawn + leave, kid + cookie jar, sneaking/digging/sacks
-  { id: 9, a: 1601, b: 1736, light: "day", crowd: "field", tau: (t) => t }, // PAGI: crane up over empty holed field, guard panics
-  { id: 10, a: 1736, b: TOTAL, light: "day", crowd: "field", tau: (t) => t }, // TWIST: music stops, gardens sprout across the village
+  { id: 1, a: 0, b: 156, light: "golden", crowd: "field", tau: (t) => t }, // HOOK: golden deck, James + the spring
+  { id: 2, a: 156, b: 495, light: "day", crowd: "square", tau: (t) => t, towns: true }, // 1943: naval engineer designs springs for the ship
+  { id: 3, a: 495, b: 624, light: "day", crowd: "square", tau: (t) => t }, // JATUH: spring knocked off the rack
+  { id: 4, a: 624, b: 928, light: "day", crowd: "square", tau: (t) => t }, // MELANGKAH: rack -> books -> table -> floor, stands upright
+  { id: 5, a: 928, b: 1085, light: "golden", crowd: "square", tau: (t) => t }, // PULANG: James tells Betty, "maybe a toy"
+  { id: 6, a: 1085, b: 1277, light: "day", crowd: "square", tau: (t) => t }, // SETAHUN: steel wires, spring walks down the stairs
+  { id: 7, a: 1277, b: 1399, light: "day", crowd: "square", tau: (t) => t }, // NAMA: Betty names it from the dictionary — Slinky
+  { id: 8, a: 1399, b: 1575, light: "day", crowd: "square", tau: (t) => t, towns: true }, // 1945: Gimbels demo, $1 a piece
+  { id: 9, a: 1575, b: 1678, light: "golden", crowd: "square", tau: (t) => t, towns: true }, // HABIS: 400 gone in 90 minutes, empty shelf
+  { id: 10, a: 1678, b: TOTAL, light: "golden", crowd: "field", tau: (t) => t }, // TWIST: 300 million sold
 ];
 /** crossfades (frames) at place/time changes; a white 4-frame flash at the start of shot 2 (the 1780 card) */
-export const XFADE: Record<number, number> = { 2: 8, 4: 8, 6: 8, 8: 8, 9: 8, 10: 8 };
-export const FLASH_AT = 188;
+export const XFADE: Record<number, number> = { 2: 8, 5: 8, 6: 8, 8: 8, 10: 8 };
+export const FLASH_AT = 156;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 /** layers to draw at frame f: base shot, plus the next shot fading in during a crossfade */
@@ -124,40 +127,35 @@ export const snapEnd = (snap: number): V3 => {
 };
 
 // ---- framings (f -> camera); each pushes in from the frame its key starts ----
-// shot 1 (hook, golden field): wide of Parmentier + farmer among the rows -> MS of the two
-const S1a = (f: number) => dolly([173, D0 + 2.4, 59], [180, D0 + 1.6, 70], pushK(f, 0, 0.0025), { fov: 44 });
-const S1b = (f: number) => dolly([177.2, D0 + 1.7, 63.5], [180, D0 + 1.5, 70], pushK(f, 40, 0.002), { fov: 40, roll: -0.03 });
-// shot 2 (1780 square): high crane down the main street (looking +z, away from the river/bridge) -> street level,
-// Parmentier lifts a potato on "misi" (f ~330). Square action sits on the street, z 49-52.
-const S2a = (f: number) => zoom([0, D0 + 9, 36], [-1, D0 + 2, 54], 50, pushK(f, 188, 0.002));
-const S2b = (f: number) => zoom([0, D0 + 5.5, 45], [-1, D0 + 1.5, 51], 40, pushK(f, 262, 0.002));
-const S2c = (f: number) => dolly([0.5, D0 + 3.5, 43], [-1.5, D0 + 1.9, 52], pushK(f, 335, 0.002, 0.006, 30), { fov: 42 });
-// shot 3 (rejection): villagers MS -> pig low -> worried villager CU (green face, hand on belly)
-const S3a = (f: number) => dolly([-4.5, D0 + 1.7, 46], [-1.5, D0 + 1.4, 51], pushK(f, 418, 0.0025), { fov: 40 });
-const S3b = (f: number) => dolly([0, D0 + 1.4, 44.5], [-1.5, D0 + 0.5, 50], pushK(f, 480, 0.002), { fov: 42 });
-const S3c = (f: number) => dolly([-0.9, D0 + 1.78, 47.5], [-1.5, D0 + 1.7, 50.3], pushK(f, 540, 0.0025), { fov: 34 });
-// shot 4 (golden garden): feast wide (hedges + flowers in frame) -> noblewoman CU (flower to hair on "rambut", f ~723)
-const S4a = (f: number) => dolly([153, D0 + 2.2, 48], [160, D0 + 1.5, 56], pushK(f, 615, 0.002), { fov: 44 });
-const S4b = (f: number) => dolly([158.2, D0 + 1.6, 53], [160.5, D0 + 1.6, 56], pushK(f, 680, 0.002, 0.005, 30), { fov: 36 });
-// shot 5 (idea): Parmentier CU, punch push on "licik" (f ~778)
-const S5a = (f: number) => dolly([-0.7, D0 + 1.9, 46], [-1.5, D0 + 1.7, 49.5], pushK(f, 740, 0.002, 0.006, 35), { fov: 36 });
-// shot 6 (field day): wide rows -> guards march in -> golden potato CU on "emas" (f ~1032)
-const S6a = (f: number) => dolly([167, D0 + 6, 52], [182, D0 + 1, 72], pushK(f, 788, 0.002), { fov: 44 });
-const S6b = (f: number) => dolly([172, D0 + 1.8, 62], [180, D0 + 1.3, 70], pushK(f, 880, 0.002), { fov: 40 });
-const S6c = (f: number) => dolly([172, D0 + 2.5, 58], [180, D0 + 1.2, 67], pushK(f, 990, 0.0025), { fov: 40, roll: 0.03 });
-// shot 7 (whispers): three CUs, cuts on "mahal" (f 1141) and "raja" (f 1184)
-const S7a = (f: number) => dolly([176.5, D0 + 1.75, 66.5], [178.5, D0 + 1.7, 69.5], pushK(f, 1052, 0.0025), { fov: 34 });
-const S7b = (f: number) => dolly([179.5, D0 + 1.75, 67.5], [181.5, D0 + 1.7, 70.5], pushK(f, 1141, 0.0025), { fov: 34 });
-const S7c = (f: number) => dolly([182.5, D0 + 1.75, 66.5], [184.5, D0 + 1.7, 69.5], pushK(f, 1184, 0.0025), { fov: 34, roll: -0.03 });
-// shot 8 (night): field wide (guards yawn + leave) -> child insert at the square cupboard -> sneaking in the field
-const S8a = (f: number) => dolly([172, D0 + 2.5, 52], [180, D0 + 1.2, 64], pushK(f, 1226, 0.002), { fov: 44 });
-const S8b = (f: number) => dolly([-4.6, D0 + 1.3, 47.5], [-4.6, D0 + 1.1, 52.5], pushK(f, 1330, 0.002), { fov: 38 });
-const S8c = (f: number) => dolly([170, D0 + 2.2, 58], [164, D0 + 1.2, 66], pushK(f, 1420, 0.002), { fov: 42 });
-// shot 9 (morning): crane-up wide over the empty holed field -> guard panic CU at the gate (sign seen edge-on from the east)
-const S9a = (f: number) => dolly([172, D0 + 6, 50], [184, D0 + 3, 76], pushK(f, 1601, 0.002), { fov: 48 });
-const S9b = (f: number) => dolly([157, D0 + 1.8, 45.5], [152.5, D0 + 1.6, 47.5], pushK(f, 1670, 0.0025), { fov: 34 });
-// shot 10 (twist): high wide over field + town, gardens sprouting
-const S10a = (f: number) => dolly([164, D0 + 12, 44], [185, D0 + 1, 75], pushK(f, 1736, 0.0016), { fov: 44 });
+// shot 1 (hook, golden deck): wide down the plank deck, towers behind -> MS of James + the spring
+const S1a = (f: number) => dolly([0, D0 + 2.6, -16], [0, D0 + 1.5, -2], pushK(f, 0, 0.0025), { fov: 44 });
+const S1b = (f: number) => dolly([0.8, D0 + 1.8, -8], [0.3, D0 + 1.5, -2], pushK(f, 40, 0.002), { fov: 40 });
+// shot 2 (1943, deck day): high crane down the deck -> deck level, James lifts the spring on "merancang" (f ~360)
+const S2a = (f: number) => zoom([0, D0 + 9, -24], [0, D0 + 2, -2], 50, pushK(f, 156, 0.002));
+const S2b = (f: number) => zoom([0, D0 + 5.5, -12], [0.3, D0 + 1.5, -3], 40, pushK(f, 262, 0.002));
+const S2c = (f: number) => dolly([1.2, D0 + 2.2, -7], [0.5, D0 + 1.6, -2], pushK(f, 380, 0.002, 0.006, 30), { fov: 42 });
+// shot 3 (the fall, square): CU of the spring on the cupboard shelf -> cut as it tips off on "tersenggol" (f ~570)
+const S3a = (f: number) => dolly([-2.0, D0 + 2.2, 47.5], [-2.0, D0 + 1.6, 52.8], pushK(f, 495, 0.0025), { fov: 40 });
+const S3b = (f: number) => dolly([-1.4, D0 + 1.6, 49.5], [-1.9, D0 + 1.0, 52.2], pushK(f, 570, 0.0025), { fov: 36 });
+// shot 4 (the walk down, square): the camera tracks the spring shelf -> books -> table -> floor
+const S4a = (f: number) => dolly([-2.0, D0 + 2.4, 47.0], [-2.0, D0 + 1.4, 52.6], pushK(f, 624, 0.002), { fov: 42 });
+const S4b = (f: number) => dolly([-2.0, D0 + 1.8, 47.8], [-2.0, D0 + 0.9, 51.9], pushK(f, 760, 0.002), { fov: 40 });
+const S4c = (f: number) => dolly([-2.0, D0 + 1.5, 48.5], [-2.0, D0 + 0.5, 51.2], pushK(f, 850, 0.0025), { fov: 38 });
+// shot 5 (home, golden square): James + Betty MS, spring on the shelf between them
+const S5a = (f: number) => dolly([-0.5, D0 + 2.0, 45.5], [-1.5, D0 + 1.6, 50.5], pushK(f, 928, 0.002, 0.006, 35), { fov: 38 });
+// shot 6 (a year of wires, square): stairs wide -> cut to the spring walking down the stairs on "berjalan" (f ~1230)
+const S6a = (f: number) => dolly([5.5, D0 + 3.0, 47.0], [3.2, D0 + 1.2, 52.0], pushK(f, 1085, 0.002), { fov: 44 });
+const S6b = (f: number) => dolly([4.2, D0 + 1.8, 49.0], [3.2, D0 + 0.9, 52.0], pushK(f, 1230, 0.0025), { fov: 38 });
+// shot 7 (the name, square): Betty CU with the dictionary, spring glinting beside her
+const S7a = (f: number) => dolly([-0.8, D0 + 1.9, 46.5], [-1.5, D0 + 1.6, 50.5], pushK(f, 1277, 0.002, 0.006, 35), { fov: 36 });
+// shot 8 (Gimbels 1945, square): wide of the square + GIMBELS sign + stalls -> James demos the spring at the counter
+const S8a = (f: number) => dolly([2, D0 + 5.0, 44], [2, D0 + 1.5, 52], pushK(f, 1399, 0.002), { fov: 46 });
+const S8b = (f: number) => dolly([-2.5, D0 + 1.9, 47.5], [-3.5, D0 + 1.5, 52.0], pushK(f, 1470, 0.002), { fov: 40 });
+// shot 9 (sold out, golden square): crowd rush wide -> cut to the empty shelf on "habis" (f ~1620)
+const S9a = (f: number) => dolly([0, D0 + 4.0, 44.5], [0, D0 + 1.5, 51], pushK(f, 1575, 0.002), { fov: 46 });
+const S9b = (f: number) => dolly([-3.5, D0 + 1.9, 48.5], [-2.0, D0 + 1.6, 52.8], pushK(f, 1620, 0.0025), { fov: 38 });
+// shot 10 (twist, golden field): high wide over field + town, James holds the spring high
+const S10a = (f: number) => dolly([164, D0 + 12, 44], [182, D0 + 1, 72], pushK(f, 1678, 0.0016), { fov: 44 });
 
 const CAMS: Record<number, Key[]> = {
   1: [
@@ -165,45 +163,39 @@ const CAMS: Record<number, Key[]> = {
     { f: 40, dur: 30, s: S1b },
   ],
   2: [
-    { f: 188, s: S2a },
+    { f: 156, s: S2a },
     { f: 262, dur: 18, s: S2b },
-    { f: 335, dur: 20, s: S2c },
+    { f: 380, dur: 20, s: S2c },
   ],
   3: [
-    { f: 418, s: S3a },
-    { f: 480, cut: true, s: S3b }, // cut on "babi"
-    { f: 540, cut: true, s: S3c }, // cut on "sakit"
+    { f: 495, s: S3a },
+    { f: 570, cut: true, s: S3b }, // cut on "tersenggol"
   ],
   4: [
-    { f: 615, s: S4a },
-    { f: 680, dur: 24, s: S4b },
+    { f: 624, s: S4a },
+    { f: 760, dur: 24, s: S4b },
+    { f: 850, dur: 24, s: S4c },
   ],
-  5: [{ f: 740, s: S5a }],
+  5: [{ f: 928, s: S5a }],
   6: [
-    { f: 788, s: S6a },
-    { f: 880, cut: true, s: S6b }, // cut on "tentara"
-    { f: 990, cut: true, s: S6c }, // cut on "ketat"
+    { f: 1085, s: S6a },
+    { f: 1230, cut: true, s: S6b }, // cut on "berjalan"
   ],
-  7: [
-    { f: 1052, s: S7a },
-    { f: 1141, cut: true, s: S7b }, // cut on "mahal"
-    { f: 1184, cut: true, s: S7c }, // cut on "raja"
-  ],
+  7: [{ f: 1277, s: S7a }],
   8: [
-    { f: 1226, s: S8a },
-    { f: 1330, cut: true, s: S8b }, // cut to the child + cookie jar
-    { f: 1420, cut: true, s: S8c }, // cut back to the field: sneaking
+    { f: 1399, s: S8a },
+    { f: 1470, dur: 24, s: S8b },
   ],
   9: [
-    { f: 1601, s: S9a },
-    { f: 1670, cut: true, s: S9b }, // cut on "panik"
+    { f: 1575, s: S9a },
+    { f: 1620, cut: true, s: S9b }, // cut on "habis"
   ],
-  10: [{ f: 1736, s: S10a }],
+  10: [{ f: 1678, s: S10a }],
 };
 
 // impact kicks: the image offset flips sign every frame, decays to 0 in 7 f; they start on the first frame
-// at/after the event. One kick: "dijarah!" (55.66 s, f 1670) — the camera shakes as the guard reports.
-const KICKS: [number, number][] = [[SNAP, 1.2]];
+// at/after the event. Two kicks: the spring is knocked off the rack (19.6 s) and the 400 sell out (55.94 s).
+const KICKS: [number, number][] = [[19.6, 1.2], [SNAP, 1.0]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -231,29 +223,25 @@ export const keyEnd = (id: number, f: number) => {
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 const eyesAt = (x: number, z: number) => (f: number): V3 => [x, D0 + 1.6, z];
 export const DOF: Dof[] = [
-  { f: 0, cInf: 12, focus: eyesAt(180, 70) }, // hook MS: the two men sharp, field soft
-  { f: 40, dur: 30, cInf: 14, focus: eyesAt(180, 70) },
-  { f: 188, cInf: 0 }, // square aerial (establishing)
-  { f: 335, dur: 20, cInf: 10, focus: eyesAt(-1.5, 50) }, // Parmentier lifts the potato
-  { f: 418, cInf: 0 }, // villagers wide
-  { f: 480, cInf: 12, focus: () => [-1.5, D0 + 0.5, 50] }, // pig low
-  { f: 540, cInf: 14, focus: eyesAt(-1.5, 50.3) }, // worried villager CU
-  { f: 615, cInf: 0 }, // garden wide
-  { f: 680, dur: 24, cInf: 12, focus: eyesAt(160.5, 56) }, // noblewoman CU
-  { f: 740, cInf: 14, focus: eyesAt(-1.5, 49.5) }, // idea CU
-  { f: 788, cInf: 0 }, // field wide
-  { f: 880, cInf: 10, focus: eyesAt(180, 70) }, // guards march in
-  { f: 990, cInf: 12, focus: () => [181, D0 + 1.0, 71] }, // golden potato
-  { f: 1052, cInf: 14, focus: eyesAt(178.5, 69.5) }, // whisper CU 1
-  { f: 1141, cInf: 14, focus: eyesAt(181.5, 70.5) }, // whisper CU 2
-  { f: 1184, cInf: 14, focus: eyesAt(184.5, 69.5) }, // whisper CU 3
-  { f: 1226, cInf: 0 }, // night field wide
-  { f: 1330, cInf: 12, focus: eyesAt(-4.6, 52.2) }, // child CU
-  { f: 1420, cInf: 10, focus: eyesAt(181, 70) }, // sneaking
-  { f: 1601, cInf: 0 }, // morning crane wide
-  { f: 1670, cInf: 14, focus: eyesAt(150, 47.5) }, // guard panic CU
-  { f: 1736, cInf: 0 }, // twist wide
-];
+  { f: 0, cInf: 12, focus: eyesAt(0.5, -2) }, // hook MS: James sharp, deck soft
+  { f: 40, dur: 30, cInf: 14, focus: eyesAt(0.5, -2) },
+  { f: 156, cInf: 0 }, // deck crane (establishing)
+  { f: 380, dur: 20, cInf: 10, focus: eyesAt(0.5, -2) }, // James lifts the spring
+  { f: 495, cInf: 12, focus: () => [-2.0, D0 + 1.6, 52.8] }, // spring on the shelf
+  { f: 570, cInf: 12, focus: () => [-1.9, D0 + 1.0, 52.2] }, // spring tips off
+  { f: 624, cInf: 10, focus: () => [-2.0, D0 + 1.4, 52.6] }, // descent: shelf
+  { f: 760, dur: 24, cInf: 10, focus: () => [-2.0, D0 + 0.9, 51.9] }, // descent: books/table
+  { f: 850, dur: 24, cInf: 12, focus: () => [-2.0, D0 + 0.5, 51.2] }, // descent: floor, stands upright
+  { f: 928, cInf: 12, focus: eyesAt(-1.5, 50.5) }, // James + Betty
+  { f: 1085, cInf: 0 }, // stairs wide
+  { f: 1230, cInf: 12, focus: () => [3.2, D0 + 0.9, 52] }, // spring on the stairs
+  { f: 1277, cInf: 14, focus: eyesAt(-1.5, 50.5) }, // Betty CU
+  { f: 1399, cInf: 0 }, // Gimbels wide
+  { f: 1470, dur: 24, cInf: 10, focus: eyesAt(-3.5, 52) }, // demo at the counter
+  { f: 1575, cInf: 0 }, // rush wide
+  { f: 1620, cInf: 12, focus: () => [-2.0, D0 + 1.6, 52.8] }, // empty shelf
+  { f: 1678, cInf: 0 }, // twist wide
+]
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
   const d = DOF[i], p = DOF[Math.max(0, i - 1)];

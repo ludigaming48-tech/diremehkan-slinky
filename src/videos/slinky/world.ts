@@ -93,6 +93,7 @@ export class World {
   private actors: Actor[] = [];
   private fxs: Fx[] = [];
   private swing: Actor;
+  private spring: THREE.Group;
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight; private fill: THREE.DirectionalLight;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial;
   private fog = new THREE.Fog("#bccbec", 25, 420);
@@ -227,7 +228,7 @@ export class World {
     buildTown(R, kit, sightLines());
 
     // ---- potato field east of town (Kentang Parmentier): furrow strips + potato bushes in rows,
-    // cypress row behind, PARIS sign at the gate; garden patch for the nobles' feast; sprouts near the
+    // cypress row behind, PHILADELPHIA sign at the gate; garden patch; sprouts near the
     // square houses (visible only in shot 10, the twist). Bushes hide in shot 9 (the field is looted empty).
     const fb = new Batch();
     // plowed soil with real clod/ridge texture (furrowHD: #bb935f crowns, #3b2d27 grooves) — was flat #6b4a2f
@@ -328,12 +329,12 @@ export class World {
       if (!o) continue;
       o.position.set(x, D0, z); o.visible = false; this.sprouts.push(o); R.add(o);
     }
-    // PARIS sign at the field gate (faces west, toward town)
+    // PHILADELPHIA sign at the field gate (faces west, toward town)
     const parisTex = ctex("parisSign", 700, 300, (g) => {
       g.fillStyle = "#8a5a3a"; g.fillRect(0, 0, 700, 300);
       g.fillStyle = "#f6ecd2"; g.fillRect(14, 14, 672, 272);
-      g.fillStyle = "#2e2a36"; g.font = "bold 150px serif"; g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText("PARIS", 350, 158);
+      g.fillStyle = "#2e2a36"; g.font = "bold 92px serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("PHILADELPHIA", 350, 158);
     });
     const parisBoard = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.73),
       new THREE.MeshBasicMaterial({ map: parisTex, color: 0xe6e6e6 }));
@@ -360,6 +361,77 @@ export class World {
     // wooden cupboard in the square (the child's cookie jar sits on top, shot 8) — west edge of the street, under the apothecary sign
     const cup = new THREE.Mesh(boxGeo(V(-5.2, D0, 52.6), V(-4.0, D0 + 1.8, 53.1), 2), M.wood);
     cup.castShadow = true; cup.receiveShadow = true; R.add(cup);
+
+    // ---- Slinky set (1943 shipyard / 1945 toy store): a freestanding wooden rack at (-2.0, 52.8)
+    // (the cupboard shelf is hidden behind the apothecary sign from the square cameras, so the spring
+    // lives on this rack instead), a table with a stack of books below it, a side table for Betty,
+    // a 5-step staircase for the "walks down the stairs" shot, a crate on the ship deck, and the
+    // GIMBELS sign for the 1945 demo. The spring itself is posed per frame by poseSpring().
+    {
+      const sb = new Batch();
+      // rack: two posts + top shelf board at y D0+1.8 (spring shelf), mid shelf at y D0+1.0
+      for (const dx of [-0.45, 0.45]) sb.add(boxGeo(V(-2.0 + dx - 0.05, D0, 52.55), V(-2.0 + dx + 0.05, D0 + 1.8, 52.65), 1), M.wood);
+      sb.add(boxGeo(V(-2.5, D0 + 1.74, 52.5), V(-1.5, D0 + 1.8, 53.1), 1), M.wood);
+      sb.add(boxGeo(V(-2.5, D0 + 0.96, 52.5), V(-1.5, D0 + 1.02, 53.1), 1), M.wood);
+      // table under the rack (top y D0+0.75) + stack of 3 books on it (top y ~D0+1.0)
+      sb.add(boxGeo(V(-2.5, D0 + 0.69, 51.3), V(-1.5, D0 + 0.75, 52.5), 1), M.wood);
+      for (const [lx, lz] of [[-2.4, 51.45], [-1.6, 51.45], [-2.4, 52.35], [-1.6, 52.35]] as const)
+        sb.add(boxGeo(V(lx - 0.04, D0, lz - 0.04), V(lx + 0.04, D0 + 0.69, lz + 0.04), 1), M.wood);
+      sb.build(R);
+      const bookRed = lam("bookRed", () => ({ color: "#7a3b2e" }));
+      const bookNavy = lam("bookNavy", () => ({ color: "#2f4f6a" }));
+      const bookGreen = lam("bookGreen", () => ({ color: "#4a6b3a" }));
+      const books = new Batch();
+      books.add(boxGeo(V(-2.35, D0 + 0.75, 51.9), V(-1.75, D0 + 0.82, 52.3), 1), bookRed);
+      books.add(boxGeo(V(-2.3, D0 + 0.82, 51.95), V(-1.8, D0 + 0.89, 52.25), 1), bookNavy);
+      books.add(boxGeo(V(-2.32, D0 + 0.89, 51.92), V(-1.78, D0 + 0.96, 52.28), 1), bookGreen);
+      books.build(R);
+      // side table for Betty (shot 7), top y D0+0.78
+      const stb = new Batch();
+      stb.add(boxGeo(V(-0.6, D0 + 0.72, 50.6), V(0.2, D0 + 0.78, 51.2), 1), M.wood);
+      for (const [lx, lz] of [[-0.52, 50.68], [0.12, 50.68], [-0.52, 51.12], [0.12, 51.12]] as const)
+        stb.add(boxGeo(V(lx - 0.04, D0, lz - 0.04), V(lx + 0.04, D0 + 0.72, lz + 0.04), 1), M.wood);
+      stb.build(R);
+      // 5-step staircase (shot 6), tops y 1.0 -> 0.2, x 2.2 -> 4.4, at z 52
+      const stb2 = new Batch();
+      for (let k = 0; k < 5; k++) {
+        const top = 1.0 - k * 0.2, x = 2.2 + k * 0.55;
+        stb2.add(boxGeo(V(x - 0.28, D0, 51.6), V(x + 0.28, D0 + top, 52.4), 1), M.wood);
+      }
+      stb2.build(R);
+      // crate on the ship deck (shot 2), top y D0+0.55
+      const crate = new THREE.Mesh(boxGeo(V(0.62, D0, -3.28), V(1.18, D0 + 0.55, -2.72), 2), M.wood);
+      crate.castShadow = true; crate.receiveShadow = true; R.add(crate);
+    }
+    // GIMBELS sign in the square (shot 8), faces -z toward the street cameras like the apothecary sign
+    const gimbelsTex = ctex("gimbelsSign", 700, 300, (g) => {
+      g.fillStyle = "#3a4a6b"; g.fillRect(0, 0, 700, 300);
+      g.fillStyle = "#f6ecd2"; g.fillRect(14, 14, 672, 272);
+      g.fillStyle = "#2e2a36"; g.font = "bold 118px serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("GIMBELS", 350, 158);
+    });
+    const gimbelsBoard = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.81),
+      new THREE.MeshBasicMaterial({ map: gimbelsTex, color: 0xe6e6e6 }));
+    gimbelsBoard.layers.set(NOINK);
+    gimbelsBoard.position.set(6, D0 + 2.4, 55.5); gimbelsBoard.rotation.y = Math.PI;
+    const gimbelsBack = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.87, 0.06), M.wood);
+    gimbelsBack.position.set(6, D0 + 2.4, 55.54);
+    const gimbelsPost = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.8, 0.12), M.wood);
+    gimbelsPost.position.set(6, D0 + 1.4, 55.5);
+    R.add(gimbelsBoard, gimbelsBack, gimbelsPost);
+    // the spring: 9 steel torus rings stacked into a coil (hero prop, posed per frame)
+    this.spring = new THREE.Group();
+    {
+      const ringGeo = new THREE.TorusGeometry(0.16, 0.022, 8, 24);
+      ringGeo.rotateX(Math.PI / 2);
+      for (let i = 0; i < 9; i++) {
+        const ring = new THREE.Mesh(ringGeo, M.steel);
+        ring.position.y = i * 0.04; ring.castShadow = true;
+        this.spring.add(ring);
+      }
+    }
+    this.spring.traverse((o) => { o.layers.set(NOINK); });
+    R.add(this.spring);
 
     // water: its own mesh so the ripples can drift
     // river: depression-angle gradient + sparse marks (textures.md 5.2 #4), sun visibility captured for the bridge shadow
@@ -543,6 +615,8 @@ export class World {
     for (const g of this.fgs) g.o.visible = f >= g.a && f < g.b && g.a < s.b && g.b > s.a;
     // ---- bridge ----
     this.poseBridge(b, t, tau, id);
+    // ---- the spring (hero prop): posed purely from (id, t) ----
+    this.poseSpring(id, t);
     this.sign.visible = id >= 14;
     // potato field: bushes vanish in shot 9 (looted empty), sprouts appear only in shot 10 (the twist)
     for (const o of this.fieldBushes) o.visible = id !== 9;
@@ -603,6 +677,64 @@ export class World {
     for (const a of used) a.bind();
     for (const e of fused) e.bind();
     return focus;
+  }
+
+
+  /** the coil spring, posed purely from (shot, t). Shot 3 shows the knock + fall; shot 4 REPLAYS the
+   *  same fall step by step (rack -> books -> table -> floor) as the narration describes it in detail.
+   *  Each step is a hop with an arc and an alternating tip, so the coil reads as "walking". */
+  private poseSpring(id: number, t: number) {
+    const g = this.spring;
+    type K = [number, number, number, number, number]; // t, x, y, z, tip
+    const keys = (ks: K[]): { p: V3; tip: number } => {
+      if (t <= ks[0][0]) return { p: [ks[0][1], ks[0][2], ks[0][3]], tip: ks[0][4] };
+      for (let i = 1; i < ks.length; i++) {
+        if (t < ks[i][0]) {
+          const [t0, x0, y0, z0, r0] = ks[i - 1], [t1, x1, y1, z1, r1] = ks[i];
+          const u = smooth((t - t0) / (t1 - t0));
+          return { p: [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + 0.14 * Math.sin(Math.PI * u), z0 + (z1 - z0) * u], tip: r0 + (r1 - r0) * u };
+        }
+      }
+      const l = ks[ks.length - 1];
+      return { p: [l[1], l[2], l[3]], tip: l[4] };
+    };
+    let vis = true, s = 1;
+    if (id === 1) {
+      g.position.set(-0.8, D0, -2); g.rotation.set(0.05 * Math.sin(t * 2), 0, 0.06 * Math.sin(t * 1.3));
+    } else if (id === 2) {
+      const lift = t >= 12.34 && t < 13.0 ? 0.35 * Math.sin((Math.PI * (t - 12.34)) / 0.66) : 0;
+      g.position.set(0.9, D0 + 0.55 + lift, -3); g.rotation.set(0, 0, 0.04 * Math.sin(t * 1.7));
+    } else if (id === 3) {
+      const k = keys([[16.5, -2.0, D0 + 1.8, 52.8, 0], [19.6, -2.0, D0 + 1.8, 52.8, 0.35], [20.2, -1.7, D0, 51.9, 1.35], [20.8, -1.7, D0, 51.9, 1.35]]);
+      g.position.set(...k.p); g.rotation.set(k.tip, 0, 0.1);
+    } else if (id === 4) {
+      // replay: shelf 20.8 -> books 26.6 -> table 28.0 -> floor 28.8 -> upright 29.7
+      const k = keys([
+        [20.8, -2.0, D0 + 1.8, 52.8, 0], [26.6, -2.0, D0 + 1.0, 52.1, 0.5],
+        [28.0, -2.0, D0 + 0.75, 51.6, -0.5], [28.8, -2.0, D0, 51.0, 0.5], [29.7, -2.0, D0, 51.0, 0],
+      ]);
+      g.position.set(...k.p); g.rotation.set(k.tip, 0, 0.08 * Math.sin(t * 2));
+    } else if (id === 5) {
+      g.position.set(-2.0, D0 + 1.8, 52.8); g.rotation.set(0, 0, 0.05 * Math.sin(t * 1.5));
+    } else if (id === 6) {
+      // down the stairs: top 40.9 -> one step per ~0.35 s -> floor 42.56
+      const k = keys([
+        [36.18, 2.2, D0 + 1.0, 52, 0], [40.9, 2.2, D0 + 1.0, 52, 0], [41.25, 2.75, D0 + 0.8, 52, 0.5],
+        [41.6, 3.3, D0 + 0.6, 52, -0.5], [41.95, 3.85, D0 + 0.4, 52, 0.5], [42.3, 4.4, D0 + 0.2, 52, -0.5],
+        [42.56, 4.95, D0, 52, 0],
+      ]);
+      g.position.set(...k.p); g.rotation.set(k.tip, 0, 0.05);
+    } else if (id === 7) {
+      g.position.set(-0.2, D0 + 0.78, 50.9); g.rotation.set(0, 0, 0.05 * Math.sin(t * 1.5));
+    } else if (id === 8) {
+      g.position.set(-2.0, D0 + 1.8, 52.8); g.rotation.set(0, 0, 0.05 * Math.sin(t * 1.5));
+    } else if (id === 9) {
+      vis = false; // sold out: the shelf is empty
+    } else {
+      // twist: held high above James's hand in the field
+      g.position.set(178, D0 + 2.3 + 0.05 * Math.sin(t * 2), 70); g.rotation.set(0, 0, 0.1); s = 1.6;
+    }
+    g.visible = vis; g.scale.setScalar(s);
   }
 
   private poseBridge(b: BridgeState, t: number, tau: number, id: number) {
